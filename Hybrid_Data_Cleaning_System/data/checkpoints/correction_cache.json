@@ -1,0 +1,77 @@
+{
+  "118c4af6d86f2593bf3ff4f93d2cd4bc0cfd30c6198517196e6e48be0b526700": {
+    "record_id": "118c4af6d86f",
+    "column": "Country,City",
+    "original_value": {
+      "Country": "New York",
+      "City": "USA"
+    },
+    "corrected_value": {
+      "Country": "USA",
+      "City": "New York"
+    },
+    "status": "corrected",
+    "uncertainty": 0.0,
+    "explanation": "Swapped Country and City."
+  },
+  "d16ea90a4d875bbd5ad8082416c7c70df973e3ebf726d95ee54b0bb46aaaf490": {
+    "record_id": "d16ea90a4d87",
+    "column": "Country,City",
+    "original_value": {
+      "Country": "Berlin",
+      "City": "Germany"
+    },
+    "corrected_value": {
+      "Country": "Germany",
+      "City": "Berlin"
+    },
+    "status": "corrected",
+    "uncertainty": 0.0,
+    "explanation": "Swapped Country and City."
+  },
+  "53c18baf02a5b21d3572cfab2bcbbc51ce3e177169e4ad68c8c1800ca2d947f3": {
+    "record_id": "53c18baf02a5",
+    "column": "Country,City",
+    "original_value": {
+      "Country": "Tokyo",
+      "City": "Japan"
+    },
+    "corrected_value": {
+      "Country": "Japan",
+      "City": "Tokyo"
+    },
+    "status": "corrected",
+    "uncertainty": 0.0,
+    "explanation": "Swapped Country and City."
+  },
+  "9fde3c488ae75cf21c6317d9b5d8aa0d2cb10b9a8d81914629ae4595ae6a258e": {
+    "record_id": "9fde3c488ae7",
+    "column": "Country,City",
+    "original_value": {
+      "Country": "Paris",
+      "City": "France"
+    },
+    "corrected_value": {
+      "Country": "France",
+      "City": "Paris"
+    },
+    "status": "corrected",
+    "uncertainty": 0.0,
+    "explanation": "Swapped Country and City."
+  },
+  "e389400f50f87376c653dbd9038a083dd9b55c627159e0b7a2c8aa7b05963df1": {
+    "record_id": "e389400f50f8",
+    "column": "Country,City",
+    "original_value": {
+      "Country": "Delhi",
+      "City": "India"
+    },
+    "corrected_value": {
+      "Country": "India",
+      "City": "Delhi"
+    },
+    "status": "corrected",
+    "uncertainty": 0.0,
+    "explanation": "Swapped Country and City."
+  }
+}

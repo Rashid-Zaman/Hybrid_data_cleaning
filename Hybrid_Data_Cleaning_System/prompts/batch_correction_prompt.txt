@@ -1,0 +1,34 @@
+You are a strict tabular data cleaning engine. Process the following batch of suspicious records.
+
+STRICT RULES:
+1. Return a JSON object with a single key "results" containing a list with ONE entry per input item.
+2. Preserve every "record_id" and "column" EXACTLY as given. Never drop, reorder, or invent IDs.
+3. Only use values from "valid_options" when provided.
+4. Preserve already-correct values ("status": "unchanged").
+5. If uncertain, keep "original_value" and set "status": "uncertain", "uncertainty": 0.8+.
+6. Never invent missing information or modify unrelated columns.
+7. For "Country,City" records where "Country" contains a city name and "City" contains a country name ("semantic_swap"), you MUST swap the two values (put the country in "Country" and the city in "City") and set "status": "corrected". Never duplicate the country into both fields.
+
+EXAMPLE FOR Country,City SWAP:
+Input item:
+{{"record_id": "abc123", "column": "Country,City", "error_type": "semantic_swap", "original_value": {{"Country": "Delhi", "City": "India"}}}}
+Output item:
+{{"record_id": "abc123", "column": "Country,City", "original_value": {{"Country": "Delhi", "City": "India"}}, "corrected_value": {{"Country": "India", "City": "Delhi"}}, "status": "corrected", "uncertainty": 0.0, "explanation": "Swapped Country and City."}}
+
+INPUT BATCH:
+{batch_json}
+
+OUTPUT FORMAT (strict JSON only, no markdown):
+{{
+  "results": [
+    {{
+      "record_id": "string",
+      "column": "string",
+      "original_value": "any",
+      "corrected_value": "any",
+      "status": "corrected|unchanged|uncertain",
+      "uncertainty": 0.0,
+      "explanation": "brief reason"
+    }}
+  ]
+}}

@@ -1,0 +1,113 @@
+{
+  "system": {
+    "project_name": "Hybrid Data Cleaning System",
+    "random_seed": 42,
+    "log_level": "INFO"
+  },
+  "llm": {
+    "provider": "ollama",
+    "model": "qwen2.5:1.5b",
+    "fallback_model": "qwen2.5:7b-instruct",
+    "use_multi_model_routing": false,
+    "temperature": 0.05,
+    "num_ctx": 4096,
+    "timeout_seconds": 60,
+    "max_retries": 3,
+    "retry_backoff_seconds": 1.5,
+    "mock_mode": false
+  },
+  "batching": {
+    "batch_size": 20,
+    "max_prompt_chars": 6000,
+    "max_workers": 1
+  },
+  "caching": {
+    "enabled": true,
+    "cache_file": "data/checkpoints/correction_cache.json",
+    "persist_every_n_batches": 5
+  },
+  "checkpointing": {
+    "enabled": true,
+    "checkpoint_dir": "data/checkpoints",
+    "save_every_n_batches": 1
+  },
+  "thresholds": {
+    "outlier_zscore": 3.0,
+    "duplicate_subset_fraction": 0.8,
+    "categorical_max_cardinality": 50,
+    "fuzzy_match_cutoff": 0.85
+  },
+  "schema": {
+    "id_columns": [
+      "ID",
+      "Name"
+    ],
+    "numerical_columns": [
+      "Age",
+      "Salary"
+    ],
+    "categorical_columns": [
+      "Department",
+      "Country",
+      "City"
+    ],
+    "preserve_case_tokens": [
+      "HR",
+      "USA",
+      "UK",
+      "IT",
+      "AI",
+      "CEO",
+      "CFO"
+    ],
+    "valid_domains": {
+      "Department": [
+        "Engineering",
+        "HR",
+        "Sales",
+        "Marketing"
+      ],
+      "Country": [
+        "India",
+        "France",
+        "USA",
+        "Germany",
+        "Japan"
+      ],
+      "City": [
+        "Delhi",
+        "Paris",
+        "New York",
+        "Berlin",
+        "Tokyo"
+      ]
+    },
+    "known_pairs": {
+      "Country_City": {
+        "India": [
+          "Delhi"
+        ],
+        "France": [
+          "Paris"
+        ],
+        "USA": [
+          "New York"
+        ],
+        "Germany": [
+          "Berlin"
+        ],
+        "Japan": [
+          "Tokyo"
+        ]
+      }
+    },
+    "numerical_missing_policy": "impute",
+    "numerical_outlier_policy": "cap"
+  },
+  "paths": {
+    "input_dir": "data/input",
+    "output_dir": "data/output",
+    "reports_dir": "reports",
+    "prompts_dir": "prompts"
+  }
+}
